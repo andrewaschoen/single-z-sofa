@@ -1,0 +1,7 @@
+{
+  "challenge_module": "SingleZChallenge",
+  "solution_module": "SingleZSolution",
+  "theorem_names": ["SingleZResult.maximum"],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

@@ -1,0 +1,23 @@
+name = "SingleZ"
+version = "1.0.0"
+defaultTargets = ["SingleZChallenge", "SingleZSolution"]
+
+[leanOptions]
+autoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0-rc3"
+
+[[require]]
+name = "AmbidextrousSofa"
+git = "https://github.com/vltanh/lean4-ambidextrous-sofa"
+rev = "0f24fe48b4cadf02a442420e677b45a036136dbf"
+
+[[lean_lib]]
+name = "SingleZChallenge"
+
+[[lean_lib]]
+name = "SingleZSolution"

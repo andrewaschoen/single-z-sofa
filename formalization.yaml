@@ -1,0 +1,102 @@
+version: "v0.4"
+project:
+  name: "Maximum area and rigidity of a sofa passing through a single Z corridor"
+  description: >-
+    For each fixed inner gap d at least sqrt(11 + 8 sqrt(2)), consider a compact
+    connected planar set that passes through a closed unit-width Z corridor by
+    one continuous direct rigid motion. Let y be the positive root of
+    4y^3 + 3y = 1. The maximum Lebesgue area is 1 + 4y^2 + arctan(y).
+    One set attains this maximum for every such gap. Every maximizer for any one
+    such gap is a rotation and translation of that set. The proof permits
+    reversals. The gap bound is sufficient and is not claimed to be optimal.
+  authors: ["Andrew Adams Schoen"]
+  responsible_maintainers: ["Andrew Adams Schoen"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.MG", "math.OC"]
+  msc2020: ["49Q10", "52A10", "68V20"]
+sources:
+  - title: "The Ambidextrous Moving Sofa: The Exact Maximum Area in a Single Z Corridor"
+    authors: ["Andrew Adams Schoen"]
+    id: "https://doi.org/10.5281/zenodo.25745974"
+    type: paper
+    relationship: adapts
+    author_endorsement: participated
+    note: >-
+      The manuscript gives the single-Z area and rigidity argument with the
+      larger sufficient gap 2 + 2 sqrt(2). The formalization includes a
+      further argument for the smaller fixed gap stated here.
+  - title: "Optimality and uniqueness of Romik's ambidextrous sofa, formalized in Lean 4"
+    authors: ["The-Anh Vu-Le"]
+    id: "https://github.com/vltanh/lean4-ambidextrous-sofa/tree/0f24fe48b4cadf02a442420e677b45a036136dbf"
+    type: other
+    relationship: adapts
+    author_endorsement: not-contacted
+    note: >-
+      Uses the upstream sharp cap inequalities, recovery, reference body,
+      motion and area lemmas. Its two-passage formulation differs from
+      the present single passage. The upper bound here needs the additional
+      overlap, cut and separation arguments in SingleZSolution.lean.
+  - title: "Differential Equations and Exact Solutions in the Moving Sofa Problem"
+    authors: ["Dan Romik"]
+    type: paper
+    id: "Experimental Mathematics 27 (2018), 316–330"
+    relationship: background
+    note: "Romik's ambidextrous sofa supplies the reference shape."
+  - title: "Ambidextrous moving sofa in a single Z, problem 41b"
+    type: web discussion
+    id: "https://github.com/teorth/optimizationproblems/blob/fb28f7ffa7eb629918cc98826977ccc184fffd47/constants/41b.md"
+    relationship: background
+related_formalizations:
+  - id: "https://github.com/andrewaschoen/optimization-constants-certificates/blob/3c880226ff2e2965b850beac3ac347cf3e5a927d/41b/lean/SingleZ.lean"
+    relationship: builds-on
+    note: >-
+      Earlier single-Z development for the quantifier requiring a competitor
+      to pass for all sufficiently large gaps. The present source incorporates
+      this proof and adds the uniform fixed-gap theorem and standalone statement.
+  - id: "https://github.com/vltanh/lean4-ambidextrous-sofa/tree/0f24fe48b4cadf02a442420e677b45a036136dbf"
+    relationship: builds-on
+    note: >-
+      Pinned solution-only dependency. Its upstream formalization also contains
+      the MovingSofaOptimality library for the ordinary sofa problem.
+status:
+  scope: >-
+    SingleZResult.maximum proves the positive root assertion, attainment,
+    upper bound and rigidity for compact connected sets at every specified
+    fixed gap. All motion and area definitions are explicit in the Challenge.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI Codex"]
+      framework: "Codex"
+      tool_setup: "Lean 4.35.0-rc3 with Mathlib and the pinned ambidextrous sofa library"
+    - method: agent
+      models: ["Grok"]
+      framework: "Grok Bot"
+      tool_setup: "Mathematical review of the separation argument and checks of the earlier Lean file"
+  notes: >-
+    Andrew Adams Schoen directed the research and authorized submission.
+    AI systems developed the mathematical arguments, wrote the Lean code
+    and prepared the submission. The solution includes substantial imported
+    mathematics credited above. The human contributor does not claim to
+    have personally verified the proof or the code.
+fidelity:
+  divergences: >-
+    The statement specifies compact connected bodies, closed walls,
+    time [0,3], continuous angle and shift and the two end strips.
+    The sharp value is per fixed admissible gap. There is no assertion
+    about a smallest gap, nonclosed maximizers or additional boundary
+    regularity. The optimizing body is existential in the statement.
+    The proof uses Romik's reference shape from the pinned formalization.
+review:
+  status: "self-assessed"
+  reviewers: ["OpenAI Codex", "Grok Bot"]
+  notes: >-
+    The earlier SingleZ.single_Z and extended SingleZ.sharp_fixed_Z
+    were checked by Lean, with only the three standard axioms reported.
+    Grok separately checked the handwritten sufficient-gap argument.
+    The reformulated Challenge and its connection to the implementation
+    were checked by Codex. No independent human peer review is claimed.
