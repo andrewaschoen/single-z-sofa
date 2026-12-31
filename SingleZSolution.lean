@@ -1411,9 +1411,15 @@ def crosses (S : Set (ℝ × ℝ)) (d : ℝ) : Prop :=
   0 < d ∧
   ∃ (a : Icc (0 : ℝ) 3 → ℝ) (v : Icc (0 : ℝ) 3 → ℝ × ℝ),
     Continuous a ∧ Continuous v ∧
-    (∀ t, ∀ p ∈ S, let q := place (a t) (v t) p; -1 ≤ q.1 ∧ q.1 ≤ d+1 ∧ (q.2 < 0 → d ≤ q.1) ∧ (1 < q.2 → q.1 ≤ 0)) ∧
-    (∀ p ∈ S, let t : Icc (0 : ℝ) 3 := ⟨0, by norm_num⟩; let q := place (a t) (v t) p; -1 ≤ q.1 ∧ q.1 ≤ 0 ∧ 0 ≤ q.2) ∧
-    (∀ p ∈ S, let t : Icc (0 : ℝ) 3 := ⟨3, by norm_num⟩; let q := place (a t) (v t) p; d ≤ q.1 ∧ q.1 ≤ d+1 ∧ q.2 ≤ 1)
+    (∀ t, ∀ p ∈ S,
+      let q := place (a t) (v t) p;
+      -1 ≤ q.1 ∧ q.1 ≤ d+1 ∧ (q.2 < 0 → d ≤ q.1) ∧ (1 < q.2 → q.1 ≤ 0)) ∧
+    (∀ t : Icc (0 : ℝ) 3, t.1 = 0 → ∀ p ∈ S,
+      let q := place (a t) (v t) p;
+      -1 ≤ q.1 ∧ q.1 ≤ 0 ∧ 0 ≤ q.2) ∧
+    (∀ t : Icc (0 : ℝ) 3, t.1 = 3 → ∀ p ∈ S,
+      let q := place (a t) (v t) p;
+      d ≤ q.1 ∧ q.1 ≤ d+1 ∧ q.2 ≤ 1)
 
 /-- A single maximizing body works at every gap d ≥ √(11+8√2). Its Lebesgue area is
 the sharp upper bound for that fixed gap, with equality forcing congruence. -/
@@ -1435,12 +1441,20 @@ theorem maximum :
     have D : SingleZ.threshold ≤ d := hd
     constructor
     · obtain ⟨g,hg⟩ := SingleZ.reference_fits D
-      exact ⟨hg.pos, g.angle, g.shift, g.ca, g.cs, hg.inside, hg.start, hg.finish⟩
+      refine ⟨hg.pos, g.angle, g.shift, g.ca, g.cs, hg.inside, ?_, ?_⟩
+      · intro t ht
+        have e : t = SingleZ.beginTime := Subtype.ext ht
+        subst t
+        exact hg.start
+      · intro t ht
+        have e : t = SingleZ.endTime := Subtype.ext ht
+        subst t
+        exact hg.finish
     · intro S hk hc hp
       obtain ⟨hpos, a, v, ha, hv, hinside, hstart, hfinish⟩ := hp
       let g : SingleZ.Motion SingleZ.Time := ⟨a, v, ha, hv⟩
       have hp' : SingleZ.PassageZ S d g SingleZ.beginTime SingleZ.endTime :=
-        ⟨hpos, hinside, hstart, hfinish⟩
+        ⟨hpos, hinside, hstart SingleZ.beginTime rfl, hfinish SingleZ.endTime rfl⟩
       exact SingleZ.single_passage_rigidity hp' D hk hc
 
 end SingleZResult

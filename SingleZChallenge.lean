@@ -33,9 +33,15 @@ def crosses (S : Set (ℝ × ℝ)) (d : ℝ) : Prop :=
   0 < d ∧
   ∃ (a : Icc (0 : ℝ) 3 → ℝ) (v : Icc (0 : ℝ) 3 → ℝ × ℝ),
     Continuous a ∧ Continuous v ∧
-    (∀ t, ∀ p ∈ S, let q := place (a t) (v t) p; -1 ≤ q.1 ∧ q.1 ≤ d+1 ∧ (q.2 < 0 → d ≤ q.1) ∧ (1 < q.2 → q.1 ≤ 0)) ∧
-    (∀ p ∈ S, let t : Icc (0 : ℝ) 3 := ⟨0, by norm_num⟩; let q := place (a t) (v t) p; -1 ≤ q.1 ∧ q.1 ≤ 0 ∧ 0 ≤ q.2) ∧
-    (∀ p ∈ S, let t : Icc (0 : ℝ) 3 := ⟨3, by norm_num⟩; let q := place (a t) (v t) p; d ≤ q.1 ∧ q.1 ≤ d+1 ∧ q.2 ≤ 1)
+    (∀ t, ∀ p ∈ S,
+      let q := place (a t) (v t) p;
+      -1 ≤ q.1 ∧ q.1 ≤ d+1 ∧ (q.2 < 0 → d ≤ q.1) ∧ (1 < q.2 → q.1 ≤ 0)) ∧
+    (∀ t : Icc (0 : ℝ) 3, t.1 = 0 → ∀ p ∈ S,
+      let q := place (a t) (v t) p;
+      -1 ≤ q.1 ∧ q.1 ≤ 0 ∧ 0 ≤ q.2) ∧
+    (∀ t : Icc (0 : ℝ) 3, t.1 = 3 → ∀ p ∈ S,
+      let q := place (a t) (v t) p;
+      d ≤ q.1 ∧ q.1 ≤ d+1 ∧ q.2 ≤ 1)
 
 /-- A single maximizing body works at every gap d ≥ √(11+8√2). Its Lebesgue area is
 the sharp upper bound for that fixed gap, with equality forcing congruence. -/
