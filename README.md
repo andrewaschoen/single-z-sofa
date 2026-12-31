@@ -33,6 +33,6 @@ lake exe cache get
 lake build SingleZChallenge SingleZSolution
 ```
 
-The single deliberate proof placeholder is in the Challenge. The [Comparator configuration](comparator.json) selects `SingleZResult.maximum`. The solution must use only `propext`, `Classical.choice` and `Quot.sound`. The manual GitHub Actions workflow runs the full Palomar mechanical check at a pinned pipeline revision.
+The Solution imports [the coordinate definitions](SingleZDefinitions.lean), which have the same Mathlib imports and verbatim definitions as the standalone Challenge. The single deliberate proof placeholder is in the Challenge. The [Comparator configuration](comparator.json) selects `SingleZResult.maximum`. The solution must use only `propext`, `Classical.choice` and `Quot.sound`. The manual GitHub Actions workflow runs the full Palomar mechanical check at a pinned pipeline revision.
 
 The [metadata](formalization.yaml) lists source material, automated methods and review limits. Andrew Adams Schoen directed this AI-assisted project. No human peer review is claimed.
